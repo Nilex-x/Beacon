@@ -9,9 +9,16 @@ import SwiftUI
 
 @main
 struct BeaconApp: App {
+    @State private var statusManager = StatusManager()
+
     var body: some Scene {
-        WindowGroup {
+        MenuBarExtra {
             ContentView()
+                .environment(statusManager)
+        } label: {
+            // L'emoji reflète l'état courant directement dans la barre de menu
+            Text(statusManager.currentStatus.menuBarIcon)
         }
+        .menuBarExtraStyle(.menu)
     }
 }
